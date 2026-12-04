@@ -17,9 +17,6 @@
 
 <div align="center">
   <img src="screenshots/cli.png" alt="실행 화면" width="760" />
-
-<p><strong>📅 <code>2019.12.27</code></strong></p>
-
 </div>
 
 ---
