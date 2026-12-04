@@ -13,11 +13,11 @@
 
 ---
 
-## 📸 실행 화면 (CLI)
+## 📸 실행 화면
 
-<div align="center">
-  <img src="screenshots/cli.png" alt="CLI 실행 화면" width="760" />
-</div>
+| v1. CLI 실행 화면 | v2. PyQt5 GUI 실행 화면 |
+| :---: | :---: |
+| ![CLI 실행 화면](screenshots/cli.png) | ![GUI 실행 화면](screenshots/gui.png) |
 
 ---
 
@@ -58,7 +58,7 @@
 ```text
 ├── modify_music_title.py       # v1. 콘솔 CLI 버전
 ├── modify_music_title_gui.py   # v2. PyQt5 + eyed3 GUI 버전
-├── screenshots/cli.png         # CLI 실행 화면 캡처
+├── screenshots/                # CLI(cli.png) · GUI(gui.png) 실행 화면 캡처
 └── README.md
 ```
 
