@@ -18,6 +18,58 @@ class Ui_MainWindow(object):
         MainWindow.resize(800, 650)
         MainWindow.setWindowTitle(_translate("MainWindow", "음악 제목 변경 프로그램 ver:1.0.0"))
         MainWindow.setMaximumSize(800,650)
+        MainWindow.setStyleSheet("""
+            QMainWindow, QWidget#centralwidget {
+                background-color: #f6f8fa;
+                font-family: "Malgun Gothic", "맑은 고딕", sans-serif;
+            }
+            QGroupBox {
+                background-color: #ffffff;
+                border: 1px solid #d8dee4;
+                border-radius: 8px;
+                margin-top: 8px;
+                font-weight: bold;
+                color: #334155;
+            }
+            QGroupBox::title {
+                subcontrol-origin: margin;
+                left: 14px;
+                padding: 0 6px;
+            }
+            QRadioButton {
+                color: #1e293b;
+                font-size: 9.5pt;
+            }
+            QLineEdit {
+                background-color: #ffffff;
+                border: 1px solid #cbd5e1;
+                border-radius: 6px;
+                padding: 0 8px;
+            }
+            QPushButton {
+                background-color: #ffffff;
+                color: #1e293b;
+                border: 1px solid #cbd5e1;
+                border-radius: 6px;
+                font-size: 9.5pt;
+            }
+            QPushButton:hover {
+                background-color: #f1f5f9;
+            }
+            QTreeWidget {
+                background-color: #ffffff;
+                border: 1px solid #cbd5e1;
+                border-radius: 6px;
+            }
+            QHeaderView::section {
+                background-color: #f1f5f9;
+                color: #334155;
+                border: none;
+                border-bottom: 1px solid #d8dee4;
+                padding: 5px 8px;
+                font-weight: bold;
+            }
+        """)
 
         self.filter_mode = "mode1"
 
@@ -25,40 +77,42 @@ class Ui_MainWindow(object):
         self.centralwidget.setObjectName("centralwidget")
 
         self.ModegroupBox = QtWidgets.QGroupBox("모드 선택", self.centralwidget)
-        self.ModegroupBox.move(50, 20)
-        self.ModegroupBox.resize(700, 80)
+        self.ModegroupBox.move(50, 18)
+        self.ModegroupBox.resize(700, 82)
 
         self.radio1 = QtWidgets.QRadioButton("'-'앞뒤로 공백 생성", self.centralwidget)
-        self.radio1.move(70, 53)
+        self.radio1.move(64, 55)
         self.radio1.clicked.connect(self.mode_select_radioBton_clicked)
         self.radio1.setChecked(True)
     
-        self.radio2 = QtWidgets.QRadioButton("제목의 앞쪽을 자르기", self.centralwidget)
-        self.radio2.move(220, 53)
+        self.radio2 = QtWidgets.QRadioButton("제목 앞부분 자르기", self.centralwidget)
+        self.radio2.move(212, 55)
         self.radio2.clicked.connect(self.mode_select_radioBton_clicked)
     
-        self.radio3 = QtWidgets.QRadioButton("아티스트와 제목 순서 변경", self.centralwidget)
+        self.radio3 = QtWidgets.QRadioButton("아티스트·제목 순서 변경", self.centralwidget)
         self.radio3.clicked.connect(self.mode_select_radioBton_clicked)
-        self.radio3.move(375, 53)
+        self.radio3.move(362, 55)
 
-        self.radio4 = QtWidgets.QRadioButton("아티스트와 제목으로 이름 생성", self.centralwidget)
+        self.radio4 = QtWidgets.QRadioButton("아티스트·제목으로 생성", self.centralwidget)
         self.radio4.clicked.connect(self.mode_select_radioBton_clicked)
-        self.radio4.move(550, 53)
+        self.radio4.move(546, 55)
 
         self.IOgroupBox = QtWidgets.QGroupBox("입력 and 출력", self.centralwidget)
-        self.IOgroupBox.move(50, 120)
+        self.IOgroupBox.move(50, 118)
         self.IOgroupBox.resize(700, 250)
 
         self.state_label_title = QtWidgets.QLabel(self.centralwidget)
-        self.state_label_title.setGeometry(QtCore.QRect(325, 130, 150, 50))
+        self.state_label_title.setGeometry(QtCore.QRect(320, 136, 160, 36))
         font = QtGui.QFont()
-        font.setPointSize(17)
+        font.setPointSize(13)
+        font.setBold(True)
         self.state_label_title.setFont(font)
+        self.state_label_title.setAlignment(QtCore.Qt.AlignCenter)
         self.state_label_title.setObjectName("state_label")
         self.state_label_title.setText(_translate("MainWindow", "< 출 력 >"))
 
         self.state_label = QtWidgets.QLabel(self.centralwidget)
-        self.state_label.setGeometry(QtCore.QRect(70, 180, 650, 80))
+        self.state_label.setGeometry(QtCore.QRect(70, 180, 660, 84))
         font = QtGui.QFont()
         font.setPointSize(10)
         self.state_label.setFont(font)
@@ -66,42 +120,44 @@ class Ui_MainWindow(object):
         self.state_label.setText(_translate("MainWindow", "'-'가 두개가 있으면 오류가 발생할수도 있습니다.\n입력 없이 시작버튼을 누르면 시작합니다."))
         self.state_label.setTextInteractionFlags(QtCore.Qt.TextSelectableByMouse)
         self.state_label.setAlignment(QtCore.Qt.AlignLeading|QtCore.Qt.AlignLeft|QtCore.Qt.AlignTop)
-        self.state_label.setStyleSheet("background-color:white")
+        self.state_label.setStyleSheet("background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 8px; color: #334155;")
 
         self.lineEdit = QtWidgets.QLineEdit(self.centralwidget)
-        self.lineEdit.setGeometry(QtCore.QRect(70, 280, 570, 31))
+        self.lineEdit.setGeometry(QtCore.QRect(70, 282, 570, 32))
         self.lineEdit.setObjectName("lineEdit")
 
         self.error_label = QtWidgets.QLabel(self.centralwidget)
-        self.error_label.setGeometry(QtCore.QRect(70, 320, 265, 31))
+        self.error_label.setGeometry(QtCore.QRect(70, 322, 265, 31))
         font = QtGui.QFont()
-        font.setPointSize(13)
+        font.setPointSize(11)
         self.error_label.setFont(font)
         self.error_label.setObjectName("error_label")
         self.error_label.setText(_translate("MainWindow", "※파일을 먼저 추가해주세요※"))
         self.error_label.hide()
 
         self.connect_btn = QtWidgets.QPushButton(self.centralwidget)
-        self.connect_btn.setGeometry(QtCore.QRect(650, 280, 72, 31))
+        self.connect_btn.setGeometry(QtCore.QRect(652, 282, 78, 32))
         font = QtGui.QFont()
-        font.setPointSize(15)
+        font.setPointSize(11)
+        font.setBold(True)
         self.connect_btn.setFont(font)
+        self.connect_btn.setStyleSheet("background-color: #2563eb; color: #ffffff; border: 1px solid #1d4ed8; border-radius: 6px;")
         self.connect_btn.setObjectName("connect_btn")
         self.connect_btn.setText(_translate("MainWindow", "시 작"))
         self.connect_btn.clicked.connect(self.start_clicked)
 
         self.FolderGroupBox = QtWidgets.QGroupBox("파일 목록", self.centralwidget)
-        self.FolderGroupBox.move(50, 400)
-        self.FolderGroupBox.resize(700, 230)
+        self.FolderGroupBox.move(50, 392)
+        self.FolderGroupBox.resize(700, 234)
 
         self.get_folder_btn = QtWidgets.QPushButton(self.centralwidget)
-        self.get_folder_btn.setGeometry(QtCore.QRect(60, 420, 75, 31))
+        self.get_folder_btn.setGeometry(QtCore.QRect(66, 420, 82, 30))
         self.get_folder_btn.setObjectName("get_folder_btn")
         self.get_folder_btn.setText(_translate("MainWindow", "폴더 추가"))
         self.get_folder_btn.clicked.connect(self.folder_add_clicked)
 
         self.apply_btn = QtWidgets.QPushButton(self.centralwidget)
-        self.apply_btn.setGeometry(QtCore.QRect(150, 420, 75, 31))
+        self.apply_btn.setGeometry(QtCore.QRect(156, 420, 82, 30))
         self.apply_btn.setObjectName("apply_btn")
         self.apply_btn.setText(_translate("MainWindow", "적용하기"))
         self.apply_btn.clicked.connect(self.apply_btn_clicked)
