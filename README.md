@@ -7,7 +7,7 @@
 ![CLI](https://img.shields.io/badge/Interface-CLI-1F2937?style=flat-square)
 
 
-<p><strong>📅 최초 개발: <code>2019.12.27</code></strong></p>
+<p><strong>📅 <code>2019.12.27</code></strong></p>
 
 </div>
 
@@ -18,7 +18,7 @@
 <div align="center">
   <img src="screenshots/cli.png" alt="실행 화면" width="760" />
 
-<p><strong>📅 최초 개발: <code>2019.12.27</code></strong></p>
+<p><strong>📅 <code>2019.12.27</code></strong></p>
 
 </div>
 
