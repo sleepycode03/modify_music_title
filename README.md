@@ -6,6 +6,9 @@
 ![Python](https://img.shields.io/badge/Python-3.x-3776AB?style=flat-square&logo=python&logoColor=white)
 ![CLI](https://img.shields.io/badge/Interface-CLI-1F2937?style=flat-square)
 
+
+<sub>최초 개발: 2019.12.27</sub>
+
 </div>
 
 ---
@@ -14,6 +17,9 @@
 
 <div align="center">
   <img src="screenshots/cli.png" alt="실행 화면" width="760" />
+
+<sub>최초 개발: 2019.12.27</sub>
+
 </div>
 
 ---
